@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Dashboard Stats -->
+<div class="dashboard">
+    <div class="stat-card">
+        <div class="label">Total Tasks</div>
+        <div class="number">{{ statistics.total_tasks }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Completed</div>
+        <div class="number">{{ statistics.completed_tasks }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Pending</div>
+        <div class="number">{{ statistics.pending_tasks }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Completion Rate</div>
+        <div class="number">{{ "%.0f"|format(statistics.completion_rate) }}%</div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Tasks Section -->
+    <div class="tasks-section">
+        <div class="tasks-header">
+            <h2>Your Tasks</h2>
+            <button class="btn-primary" id="new-task-btn">+ New Task</button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+            <input type="text" id="search-box" placeholder="Search tasks...">
+        </div>
+
+        <!-- Tasks List -->
+        <div id="tasks-container" class="tasks-list">
+            <!-- Tasks will be loaded here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <!-- Filters -->
+        <div class="sidebar-card">
+            <h3>Filters</h3>
+            <div class="filter-group">
+                <select id="filter-category" onchange="handleFilter()">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                    <option value="{{ category }}">{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-group">
+                <select id="filter-priority" onchange="handleFilter()">
+                    <option value="">All Priorities</option>
+                    {% for priority in priorities %}
+                    <option value="{{ priority }}">{{ priority }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-group">
+                <select id="filter-status" onchange="handleFilter()">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="sidebar-card">
+            <h3>Quick Stats</h3>
+            <div class="filter-group">
+                <div>📊 {{ statistics.total_tasks }} Total</div>
+                <div>✅ {{ statistics.completed_tasks }} Done</div>
+                <div>⏳ {{ statistics.pending_tasks }} Pending</div>
+                {% if statistics.overdue_tasks %}
+                <div>⚠️ {{ statistics.overdue_tasks }} Overdue</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task Modal -->
+<div id="task-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create Task</h2>
+            <button class="modal-close" onclick="closeTaskModal()">&times;</button>
+        </div>
+        <form id="task-form">
+            <input type="hidden" id="task-id">
+            
+            <div class="form-group">
+                <label for="title">Task Title *</label>
+                <input type="text" id="title" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category">
+                    {% for category in categories %}
+                    <option value="{{ category }}">{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="priority">Priority</label>
+                <select id="priority">
+                    {% for priority in priorities %}
+                    <option value="{{ priority }}">{{ priority }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="due_date">Due Date</label>
+                <input type="date" id="due_date">
+            </div>
+            
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeTaskModal()">Cancel</button>
+                <button type="submit" class="btn-primary">Save Task</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
