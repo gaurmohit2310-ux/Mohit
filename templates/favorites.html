@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+    {% if favorites %}
+    <div class="jokes-list">
+        {% for joke in favorites %}
+        <div class="joke-item">
+            <div class="joke-item-text">{{ joke.joke }}</div>
+            <div class="joke-item-meta">
+                <div>
+                    <span class="joke-category">{{ joke.category }}</span>
+                    <small style="color: #999; margin-left: 10px;">Source: {{ joke.source }}</small>
+                </div>
+                <div class="joke-item-actions">
+                    <button class="btn-icon" onclick="copyText('{{ joke.joke }}')">📋</button>
+                    <button class="btn-icon" onclick="removeFav('{{ joke.joke }}')">❌</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon">💔</div>
+        <p>No favorite jokes yet. Start adding some!</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary" style="margin-top: 20px;">Get Jokes</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function removeFav(jokeText) {
+    if (confirm('Remove from favorites?')) {
+        fetch(`/api/favorites/${encodeURIComponent(jokeText)}`, { method: 'DELETE' })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                }
+            });
+    }
+}
+
+function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        alert('Copied to clipboard!');
+    });
+}
+</script>
+{% endblock %}

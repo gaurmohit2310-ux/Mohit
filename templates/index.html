@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Jokes Fetched</div>
+            <div class="stat-number">{{ statistics.total_cached }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Favorites Saved</div>
+            <div class="stat-number">{{ statistics.total_favorites }}/{{ statistics.max_favorites }}</div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <div class="control-group">
+            <select id="category-select">
+                <option value="">Random Category</option>
+                {% for category in categories %}
+                <option value="{{ category }}">{{ category }}</option>
+                {% endfor %}
+            </select>
+            <button id="get-joke-btn" class="btn btn-primary">🎲 Get Joke</button>
+        </div>
+
+        <div class="control-group">
+            <input type="text" id="search-input" placeholder="Search jokes...">
+            <button id="search-btn" class="btn btn-secondary">🔍 Search</button>
+        </div>
+    </div>
+
+    <!-- Joke Display -->
+    <div id="joke-container" style="display: none;">
+        <div class="joke-container">
+            <div class="joke-text" id="joke-text"></div>
+            <div class="joke-meta">
+                <div>
+                    <span class="joke-category" id="joke-category"></span>
+                    <span class="joke-source" id="joke-source" style="margin-left: 15px;"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-actions">
+            <button id="fav-btn" class="btn-icon">🤍</button>
+            <button id="copy-btn" class="btn-icon">📋</button>
+            <button id="share-btn" class="btn-icon">📤</button>
+        </div>
+    </div>
+
+    <!-- Search Results -->
+    <div id="jokes-list" class="jokes-list" style="display: none;"></div>
+</div>
+{% endblock %}
