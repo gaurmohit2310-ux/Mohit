@@ -1,0 +1,33 @@
+{
+  "cameras": [
+    {
+      "id": "camera_1",
+      "name": "Front Door",
+      "url": "rtsp://192.168.1.100:554/stream",
+      "username": "admin",
+      "password": "password",
+      "enabled": true
+    }
+  ],
+  "storage": {
+    "external_ssd_path": "/mnt/external_ssd",
+    "recording_folder": "recordings",
+    "max_storage_gb": 500,
+    "retention_days": 30
+  },
+  "recording": {
+    "resolution": "1080p",
+    "fps": 30,
+    "codec": "h264",
+    "bitrate": "5000k"
+  },
+  "motion_detection": {
+    "enabled": false,
+    "sensitivity": 0.5
+  },
+  "scheduling": {
+    "enabled": false,
+    "start_time": "08:00",
+    "end_time": "22:00"
+  }
+}
